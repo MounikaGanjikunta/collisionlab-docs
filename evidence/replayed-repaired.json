@@ -1,0 +1,467 @@
+{
+  "scenario": "repaired",
+  "revisions": {
+    "payment": {
+      "file": "service.mjs",
+      "runtime": "node",
+      "dependency": "order",
+      "baseline": "1b768fb1749c37ec138997a7fbc88ee471ac6c62",
+      "proposed": "601a69d798cdb2be980ee89d2db256abb258bb53"
+    },
+    "order": {
+      "file": "service.py",
+      "runtime": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "dependency": "inventory",
+      "baseline": "0a2f3ffb449c159d069e6f0c5dc7b1f2a618f8b0",
+      "proposed": "ff49f43d34e9873134575e64f08036eede01ff15"
+    },
+    "inventory": {
+      "file": "service.mjs",
+      "runtime": "node",
+      "dependency": "payment",
+      "baseline": "0fbf13cac7167129cae8f3230a26a3ea215cb231",
+      "proposed": "36641bf57bd9e96f9c681e09fa042a054550045e"
+    }
+  },
+  "states": [
+    {
+      "applied": [],
+      "pass": true,
+      "calls": [
+        {
+          "caller": "payment",
+          "provider": "order",
+          "responses": [
+            {
+              "caller": "payment",
+              "path": "/v1",
+              "status": 200
+            }
+          ],
+          "pass": true
+        },
+        {
+          "caller": "order",
+          "provider": "inventory",
+          "responses": [
+            {
+              "caller": "order",
+              "path": "/v1",
+              "status": 200
+            }
+          ],
+          "pass": true
+        },
+        {
+          "caller": "inventory",
+          "provider": "payment",
+          "responses": [
+            {
+              "caller": "inventory",
+              "path": "/v1",
+              "status": 200
+            }
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "applied": [
+        "payment"
+      ],
+      "pass": true,
+      "calls": [
+        {
+          "caller": "payment",
+          "provider": "order",
+          "responses": [
+            {
+              "caller": "payment",
+              "path": "/v2",
+              "status": 404
+            },
+            {
+              "caller": "payment",
+              "path": "/v1",
+              "status": 200
+            }
+          ],
+          "pass": true
+        },
+        {
+          "caller": "order",
+          "provider": "inventory",
+          "responses": [
+            {
+              "caller": "order",
+              "path": "/v1",
+              "status": 200
+            }
+          ],
+          "pass": true
+        },
+        {
+          "caller": "inventory",
+          "provider": "payment",
+          "responses": [
+            {
+              "caller": "inventory",
+              "path": "/v1",
+              "status": 200
+            }
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "applied": [
+        "order"
+      ],
+      "pass": false,
+      "calls": [
+        {
+          "caller": "payment",
+          "provider": "order",
+          "responses": [
+            {
+              "caller": "payment",
+              "path": "/v1",
+              "status": 200
+            }
+          ],
+          "pass": true
+        },
+        {
+          "caller": "order",
+          "provider": "inventory",
+          "responses": [
+            {
+              "caller": "order",
+              "path": "/v2",
+              "status": 404
+            }
+          ],
+          "pass": false
+        },
+        {
+          "caller": "inventory",
+          "provider": "payment",
+          "responses": [
+            {
+              "caller": "inventory",
+              "path": "/v1",
+              "status": 200
+            }
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "applied": [
+        "inventory"
+      ],
+      "pass": false,
+      "calls": [
+        {
+          "caller": "payment",
+          "provider": "order",
+          "responses": [
+            {
+              "caller": "payment",
+              "path": "/v1",
+              "status": 200
+            }
+          ],
+          "pass": true
+        },
+        {
+          "caller": "order",
+          "provider": "inventory",
+          "responses": [
+            {
+              "caller": "order",
+              "path": "/v1",
+              "status": 200
+            }
+          ],
+          "pass": true
+        },
+        {
+          "caller": "inventory",
+          "provider": "payment",
+          "responses": [
+            {
+              "caller": "inventory",
+              "path": "/v2",
+              "status": 404
+            }
+          ],
+          "pass": false
+        }
+      ]
+    },
+    {
+      "applied": [
+        "order",
+        "payment"
+      ],
+      "pass": false,
+      "calls": [
+        {
+          "caller": "payment",
+          "provider": "order",
+          "responses": [
+            {
+              "caller": "payment",
+              "path": "/v2",
+              "status": 200
+            }
+          ],
+          "pass": true
+        },
+        {
+          "caller": "order",
+          "provider": "inventory",
+          "responses": [
+            {
+              "caller": "order",
+              "path": "/v2",
+              "status": 404
+            }
+          ],
+          "pass": false
+        },
+        {
+          "caller": "inventory",
+          "provider": "payment",
+          "responses": [
+            {
+              "caller": "inventory",
+              "path": "/v1",
+              "status": 200
+            }
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "applied": [
+        "inventory",
+        "payment"
+      ],
+      "pass": true,
+      "calls": [
+        {
+          "caller": "payment",
+          "provider": "order",
+          "responses": [
+            {
+              "caller": "payment",
+              "path": "/v2",
+              "status": 404
+            },
+            {
+              "caller": "payment",
+              "path": "/v1",
+              "status": 200
+            }
+          ],
+          "pass": true
+        },
+        {
+          "caller": "order",
+          "provider": "inventory",
+          "responses": [
+            {
+              "caller": "order",
+              "path": "/v1",
+              "status": 200
+            }
+          ],
+          "pass": true
+        },
+        {
+          "caller": "inventory",
+          "provider": "payment",
+          "responses": [
+            {
+              "caller": "inventory",
+              "path": "/v2",
+              "status": 200
+            }
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "applied": [
+        "inventory",
+        "order"
+      ],
+      "pass": false,
+      "calls": [
+        {
+          "caller": "payment",
+          "provider": "order",
+          "responses": [
+            {
+              "caller": "payment",
+              "path": "/v1",
+              "status": 200
+            }
+          ],
+          "pass": true
+        },
+        {
+          "caller": "order",
+          "provider": "inventory",
+          "responses": [
+            {
+              "caller": "order",
+              "path": "/v2",
+              "status": 200
+            }
+          ],
+          "pass": true
+        },
+        {
+          "caller": "inventory",
+          "provider": "payment",
+          "responses": [
+            {
+              "caller": "inventory",
+              "path": "/v2",
+              "status": 404
+            }
+          ],
+          "pass": false
+        }
+      ]
+    },
+    {
+      "applied": [
+        "inventory",
+        "order",
+        "payment"
+      ],
+      "pass": true,
+      "calls": [
+        {
+          "caller": "payment",
+          "provider": "order",
+          "responses": [
+            {
+              "caller": "payment",
+              "path": "/v2",
+              "status": 200
+            }
+          ],
+          "pass": true
+        },
+        {
+          "caller": "order",
+          "provider": "inventory",
+          "responses": [
+            {
+              "caller": "order",
+              "path": "/v2",
+              "status": 200
+            }
+          ],
+          "pass": true
+        },
+        {
+          "caller": "inventory",
+          "provider": "payment",
+          "responses": [
+            {
+              "caller": "inventory",
+              "path": "/v2",
+              "status": 200
+            }
+          ],
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "order": [
+        "payment",
+        "order",
+        "inventory"
+      ],
+      "pass": false,
+      "firstFailure": [
+        "payment",
+        "order"
+      ]
+    },
+    {
+      "order": [
+        "payment",
+        "inventory",
+        "order"
+      ],
+      "pass": true,
+      "firstFailure": null
+    },
+    {
+      "order": [
+        "order",
+        "payment",
+        "inventory"
+      ],
+      "pass": false,
+      "firstFailure": [
+        "order"
+      ]
+    },
+    {
+      "order": [
+        "order",
+        "inventory",
+        "payment"
+      ],
+      "pass": false,
+      "firstFailure": [
+        "order"
+      ]
+    },
+    {
+      "order": [
+        "inventory",
+        "payment",
+        "order"
+      ],
+      "pass": false,
+      "firstFailure": [
+        "inventory"
+      ]
+    },
+    {
+      "order": [
+        "inventory",
+        "order",
+        "payment"
+      ],
+      "pass": false,
+      "firstFailure": [
+        "inventory"
+      ]
+    }
+  ],
+  "validOrders": [
+    [
+      "payment",
+      "inventory",
+      "order"
+    ]
+  ]
+}

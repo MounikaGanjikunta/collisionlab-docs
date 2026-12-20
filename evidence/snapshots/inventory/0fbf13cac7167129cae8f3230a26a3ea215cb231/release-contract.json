@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "kind": "release-service",
+  "serviceId": "inventory",
+  "providesVersions": [
+    "v1"
+  ],
+  "dependencies": [
+    {
+      "serviceId": "payment",
+      "acceptsVersions": [
+        "v1"
+      ]
+    }
+  ]
+}

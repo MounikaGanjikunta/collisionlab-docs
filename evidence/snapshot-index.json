@@ -1,0 +1,36 @@
+{
+  "payment": {
+    "1b768fb1749c37ec138997a7fbc88ee471ac6c62": {
+      "service.mjs": "36bac21f0616b0a1c8bcf8f056267b08b87cbc146b85b1dc9854550855e147af",
+      "release-contract.json": "a78d3bb42bc11c215387d77b64504d3aa0303644d86482343ec78c79a4b1d65b"
+    },
+    "4d3c6e594d9b2fd5b89a48db5bbcd48190fddda1": {
+      "service.mjs": "c3ca296545928ff4b237be03d92d8015cc87e45528f47958349a7faa57727942",
+      "release-contract.json": "09100b8bd248c9448bb81c997fccbf202fb44db21e3c79e84eba2628727f1fbc"
+    },
+    "601a69d798cdb2be980ee89d2db256abb258bb53": {
+      "service.mjs": "681ce680789966b71b7d6b2a6a7d522ecfb8d02edd8beb47cbab6288e8a659db",
+      "release-contract.json": "9a8c2a6684ea3387cd908759eb88699bcc2fbe06d7957a4fb616dd3f64bbd0e2"
+    }
+  },
+  "order": {
+    "0a2f3ffb449c159d069e6f0c5dc7b1f2a618f8b0": {
+      "service.py": "f52d38bdf9aab25e1c89bb979392caf092c64e887addce2cbf66df5482f3b6d5",
+      "release-contract.json": "1fddf45540f5ed4e0557b4e92415d41fcbebc23cbd997eea0cd04036a2833b6d"
+    },
+    "ff49f43d34e9873134575e64f08036eede01ff15": {
+      "service.py": "a8aadf5974918748581be99dc98d92f9376795b29c62df330bf3cd98afca5381",
+      "release-contract.json": "30ccd05c71252b622ea53a58c08d3a0d0a99405aac20c86154081674ae3239b3"
+    }
+  },
+  "inventory": {
+    "0fbf13cac7167129cae8f3230a26a3ea215cb231": {
+      "service.mjs": "bff40d77344dff1d7dd5bb9b6582d38c997eeac8b5146c4b349659dd2488e2e3",
+      "release-contract.json": "03a57f98c61a6f1d4e37cd4b8cec9a0e7345a6e5286e49fc86c06d462ad8af5b"
+    },
+    "36641bf57bd9e96f9c681e09fa042a054550045e": {
+      "service.mjs": "20f8c6cd801772dc7edaad427291295caa4b20c23dbbb17b2c3f78b047c4f372",
+      "release-contract.json": "058a5e5d71a09db8abd276002c5217985c96569757872b93deb40fbce7b3ba85"
+    }
+  }
+}
